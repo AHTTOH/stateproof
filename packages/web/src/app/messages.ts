@@ -1,5 +1,5 @@
 // Every string the app shows, per display language (2026-09-27).
-// Korean copy follows 신영환's wongo screen-text rules: noun-label headings, no em dash or middle dot,
+// Korean copy follows 안똔AI's wongo screen-text rules: noun-label headings, no em dash or middle dot,
 // no comma after connective endings. English must define exactly the same keys (checked by the type).
 import type { Locale } from '@stateproof/core/locale';
 
