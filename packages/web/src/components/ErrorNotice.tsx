@@ -7,12 +7,12 @@ export const ErrorNotice = ({ message }: { readonly message: string }) => {
   const { key, firstLine, detail } = explainError(message);
   const summary = key === null ? firstLine : t(key);
   return (
-    <div className="notice error" role="alert">
+    <div className="notice" data-tone="bad" role="alert">
       <div>{summary}</div>
       {detail !== summary && (
         <details className="small">
           <summary>{t('error.details')}</summary>
-          <pre className="hash">{detail}</pre>
+          <pre className="mono" style={{ whiteSpace: 'pre-wrap' }}>{detail}</pre>
         </details>
       )}
     </div>

@@ -1,39 +1,35 @@
-/* 2026-09-27 afternoon: black + electric blue, per 신영환's references (midnight.network, Midnight Expert, ZK Judge).
-   StateProof design tokens: "봉인선" (2026-09-27, docs/decisions/2026-09-27-design-direction.md).
-   Colour carries meaning only: midnight = stays in this browser, cobalt = crosses to the verifier
-   and the public ledger, yellow = the one value a request asks to see, red = a condition not met. */
+/* JobProof product tokens (2026-09-30). Same palette as the landing (src/landing/landing.css --jp-*):
+   pure black, cobalt / violet / magenta / lime neon, Pretendard. Colour carries meaning in the app:
+   lime = verified / accepted, red = refused / blocked, cobalt = public (company, chain),
+   violet = private (stays on the applicant's device), amber = caution. */
 :root {
   color-scheme: dark;
 
-  --c-ground: #000000;
-  --c-hatch: #16171e;
-  --c-hover: #15161c;
-  --c-surface: #0b0b10;
-  --c-ink: #ffffff;
-  --c-ink-soft: #c3c6d1;
-  --c-muted: #9297a8;
-  --c-rule: #25262e;
-  --c-control-edge: #4b4e5c;
-  --c-on-accent: #ffffff;
-  --c-link: #8b98ff;
+  --bg: #000000;
+  --panel: #07070d;
+  --panel-2: #0d0e18;
+  --panel-3: #141526;
+  --line: #1d1f2e;
+  --line-strong: #2d3050;
+  --ink: #ffffff;
+  --soft: #c9ccdd;
+  --dim: #9ba0b8;
 
-  --c-ledger: #0000fe;
-  --c-ledger-deep: #0000c4;
-  --c-ledger-wash: rgba(0, 0, 254, 0.24);
-  --c-ledger-text: #aab4ff;
-
-  --c-sealed: #0000fe;
-  --c-sealed-raised: #0000c8;
-  --c-sealed-ink: #cdd2ff;
-  --c-sealed-hatch: rgba(255, 255, 255, 0.14);
-
-  --c-mark: #ffe14d;
-  --c-mark-ink: #3d2f00;
-
-  --c-fail: #ff5a4e;
-  --c-fail-wash: rgba(255, 90, 78, 0.14);
-  --c-pending: #ffb547;
-  --c-pending-wash: rgba(255, 181, 71, 0.14);
+  --deep: #0000fe;
+  --cobalt: #4b5bff;
+  --cobalt-ink: #a5afff;
+  --cobalt-wash: rgba(75, 91, 255, 0.14);
+  --violet: #8b5cff;
+  --violet-ink: #c9b4ff;
+  --violet-wash: rgba(139, 92, 255, 0.14);
+  --magenta: #ff3fd0;
+  --lime: #c6ff3d;
+  --lime-wash: rgba(198, 255, 61, 0.12);
+  --red: #ff4d5e;
+  --red-ink: #ff949d;
+  --red-wash: rgba(255, 77, 94, 0.13);
+  --amber: #ffb547;
+  --amber-wash: rgba(255, 181, 71, 0.13);
 
   --f-sans: 'Pretendard Variable', Pretendard, system-ui, sans-serif;
   --f-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
@@ -42,10 +38,9 @@
   --t-sm: 0.9375rem;
   --t-base: 1rem;
   --t-lg: 1.1875rem;
-  --t-xl: clamp(1.5rem, 1.15rem + 1.4vw, 2rem);
-  --t-display: clamp(2.5rem, 1.2rem + 5.2vw, 5.5rem);
-  --t-hero: clamp(3rem, 1rem + 8vw, 8.5rem);
-  --t-numeral: clamp(3.5rem, 2.4rem + 4.6vw, 6rem);
+  --t-xl: clamp(1.4rem, 1.1rem + 1.2vw, 1.9rem);
+  --t-2xl: clamp(1.9rem, 1.3rem + 2.6vw, 3.1rem);
+  --t-hero: clamp(2.5rem, 1.2rem + 6vw, 5.6rem);
 
   --s-1: 0.25rem;
   --s-2: 0.5rem;
@@ -58,12 +53,14 @@
   --s-12: 3rem;
   --s-16: 4rem;
 
-  --r-control: 6px;
-  --r-band: 10px;
-  --w-page: 72rem;
-  --w-text: 40rem;
-  --seal-line: 3px;
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-lg: 22px;
+  --w-page: 78rem;
+  --gutter: clamp(16px, 4vw, 40px);
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --d-fast: 140ms;
+  --d-med: 320ms;
 }

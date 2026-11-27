@@ -33,7 +33,12 @@ const circuitKs = (): number[] => {
   return [...new Set(ks)].sort((a, b) => a - b);
 };
 
+// A local copy wins: <repo>/.zk-params (gitignored, filled by scripts/fetch-zk-params.sh where the
+// public bucket is blocked). Only a missing file falls back to Midnight's public store.
+const PARAMS_DIR = path.join(REPO_ROOT, '.zk-params');
 const fetchParams = async (k: number): Promise<Uint8Array> => {
+  const local = path.join(PARAMS_DIR, `bls_midnight_2p${k}`);
+  if (existsSync(local)) return new Uint8Array(readFileSync(local));
   const url = `${zkArtifacts}/bls_midnight_2p${k}`;
   const res = await fetch(url);
   if (!res.ok) throw new Error(`GET ${url} -> ${res.status}`);

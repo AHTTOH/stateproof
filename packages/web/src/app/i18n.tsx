@@ -65,10 +65,3 @@ export const useI18n = (): I18n => {
   if (context === null) throw new Error('useI18n must be used inside I18nProvider');
   return context;
 };
-
-// Message key for a demo persona's display name; a persona without one is a messages.ts gap.
-export const personaNameKey = (personaId: string, form: 'full' | 'short' = 'full'): MessageKey => {
-  const key = form === 'full' ? `persona.${personaId}` : `persona.${personaId}.short`;
-  if (!(key in MESSAGES.ko)) throw new Error(`No display name for persona ${personaId} in messages.ts`);
-  return key as MessageKey;
-};

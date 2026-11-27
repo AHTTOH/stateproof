@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';
 import type { ConnectedAPI } from '@midnight-ntwrk/dapp-connector-api';
 import type { DeployedStateProof, StateProofProviders } from '@stateproof/contract';
-import { NETWORK, requireContractAddress } from './env';
+import { NETWORK, requireV2ContractAddress } from './env';
 
 export interface WalletConnection {
   readonly api: ConnectedAPI;
@@ -18,7 +18,7 @@ interface LaceState {
   readonly error: string | null;
   // Wallet + providers only; used by operator tools before a contract exists.
   connectWallet(): Promise<WalletConnection>;
-  // Wallet + providers + the deployed StateProof contract from config/deployments.json.
+  // Wallet + providers + the deployed StateProof v2 contract from config/deployments.json.
   connect(): Promise<WalletSession>;
 }
 
@@ -71,7 +71,7 @@ export const LaceProvider = ({ children }: { children: ReactNode }) => {
     const base = await connectWallet();
     return track(async () => {
       const { joinStateProof, emptyPrivateState } = await import('@stateproof/contract');
-      const contract = await joinStateProof(base.providers, requireContractAddress(), emptyPrivateState());
+      const contract = await joinStateProof(base.providers, requireV2ContractAddress(), emptyPrivateState());
       const next = { ...base, contract };
       setSession(next);
       return next;
